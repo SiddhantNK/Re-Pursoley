@@ -4,7 +4,7 @@
   <img src="/Assests/Prjct_logo.png" alt="Project Logo" width="100"/>
 
 
-  <h1>PROJECT GRAVEYARD</h1>
+  <h1>Re-Pursoley</h1>
 
 
   <p>  Save what you’ve built, remember why you paused, and decide what comes next:
@@ -17,7 +17,7 @@
 
 <div align="center">
 
-**[Open The Project Graveyard](https://access-granted-code-variant.vercel.app/)**
+**[Open The Project ](https://access-granted-code-variant.vercel.app/)**
 
 </div>
 
