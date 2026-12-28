@@ -71,8 +71,8 @@ const Navbar = () => {
             {/* Left: Brand / Logo */}
             <div className="flex items-center gap-6 flex-shrink-0">
               <Link to="/dashboard" className="flex items-center gap-2.5 group">
-                <div className="w-8 h-8 rounded-lg bg-theme-surface-secondary border border-theme-border flex items-center justify-center text-theme-accent group-hover:border-theme-accent transition-colors">
-                  <span className="font-serif-title font-bold text-base leading-none">†</span>
+                <div className="w-8 h-8 rounded-lg btn-gradient flex items-center justify-center shadow-sm group-hover:shadow-md transition-all">
+                  <span className="font-serif-title font-bold text-base leading-none text-white">†</span>
                 </div>
                 <div className="flex flex-col">
                   <span className="text-sm font-serif-title font-semibold tracking-wide text-theme-text">
@@ -95,7 +95,7 @@ const Navbar = () => {
                     to={item.path}
                     className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-all ${
                       active
-                        ? 'bg-theme-surface-secondary text-theme-text font-semibold border border-theme-border shadow-sm'
+                        ? 'bg-theme-accent-surface text-theme-accent font-semibold border border-theme-accent/30 shadow-sm'
                         : 'text-theme-text-muted hover:text-theme-text hover:bg-theme-surface-secondary/60 border border-transparent'
                     }`}
                   >

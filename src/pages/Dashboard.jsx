@@ -46,10 +46,10 @@ const Dashboard = () => {
         return 'bg-theme-gold-surface text-theme-gold border border-theme-gold/30';
       case 'Revived':
       case 'Reborn':
-        return 'bg-theme-accent-surface text-theme-accent border border-theme-accent/30';
+        return 'bg-theme-mint-surface text-theme-mint border border-theme-mint/30';
       case 'Resting':
       default:
-        return 'bg-theme-surface-secondary text-theme-text-muted border border-theme-border';
+        return 'bg-theme-electric-surface text-theme-electric border border-theme-electric/30';
     }
   };
 
@@ -169,7 +169,7 @@ const Dashboard = () => {
               </Link>
               <button
                 onClick={() => setBurialModalOpen(true)}
-                className="px-4 py-2 rounded-lg bg-theme-accent hover:bg-theme-accent-hover text-theme-accent-foreground text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
+                className="px-4 py-2 rounded-lg btn-gradient text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm hover:shadow-md active:scale-95"
               >
                 <Plus className="w-4 h-4" />
                 <span>New Burial</span>
