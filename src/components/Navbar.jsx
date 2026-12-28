@@ -6,7 +6,6 @@ import {
   BarChart3, 
   Menu, 
   X, 
-  LogOut, 
   HelpCircle, 
   Sun, 
   Moon, 
@@ -27,7 +26,7 @@ import { useTheme } from '../context/ThemeContext';
  */
 const Navbar = () => {
   const location = useLocation();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const { openIntro } = useIntro();
   const { theme, toggleTheme, isDark } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -211,16 +210,6 @@ const Navbar = () => {
                         <span className={`text-[10px] font-mono ${ghostHidden ? 'text-theme-text-muted' : 'text-theme-accent font-semibold'}`}>
                           {ghostHidden ? 'Hidden' : 'Visible'}
                         </span>
-                      </button>
-                    </div>
-
-                    <div className="pt-1 border-t border-theme-border">
-                      <button
-                        onClick={logout}
-                        className="w-full flex items-center gap-2 px-3 py-2 text-xs text-theme-destructive hover:bg-theme-destructive-surface rounded-lg transition-colors font-medium"
-                      >
-                        <LogOut className="w-3.5 h-3.5" />
-                        <span>Sign Out</span>
                       </button>
                     </div>
                   </div>
