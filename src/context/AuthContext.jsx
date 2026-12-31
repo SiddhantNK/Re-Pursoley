@@ -71,7 +71,7 @@ export const AuthProvider = ({ children }) => {
   const signup = async (name, email, password) => {
     setError(null);
     if (!isSupabaseConfigured || !supabase) {
-      const msg = 'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env file.';
+      const msg = 'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to your .env file.';
       setError(msg);
       throw new Error(msg);
     }
@@ -102,7 +102,7 @@ export const AuthProvider = ({ children }) => {
   const signin = async (email, password) => {
     setError(null);
     if (!isSupabaseConfigured || !supabase) {
-      const msg = 'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env file.';
+      const msg = 'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to your .env file.';
       setError(msg);
       throw new Error(msg);
     }

@@ -88,7 +88,7 @@ const AuthPage = () => {
                 <AlertCircle className="w-4 h-4 text-theme-accent flex-shrink-0 mt-0.5" />
                 <span>
                   Supabase credentials are not configured yet. Add <code>VITE_SUPABASE_URL</code> and{' '}
-                  <code>VITE_SUPABASE_ANON_KEY</code> to <code>.env</code> and apply{' '}
+                  <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> to <code>.env</code> and apply{' '}
                   <code>supabase/migrations/001_initial_schema.sql</code>.
                 </span>
               </div>

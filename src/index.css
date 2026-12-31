@@ -3,82 +3,81 @@
 @tailwind utilities;
 
 /* ============================================
-   DESIGN SYSTEM — Dark Obsidian × Warm Ivory × Burnt Copper
-   Editorial Archive Aesthetic
-   Fonts: Fraunces (headings) | DM Sans (everything else)
+   DESIGN SYSTEM — Obsidian Editorial / Digital Archive
+   Fonts: Fraunces (headings) | DM Sans (all interface text)
    Type Scale: 32px | 24px | 16px | 12px
    Spacing: 8-point grid
    ============================================ */
 :root {
-  /* Light mode — clean warm ivory counterpart */
-  --bg: #F4EFE6;
-  --bg-secondary: #ECE5D8;
-  --surface: #FBF8F2;
-  --surface-secondary: #ECE5D8;
-  --surface-tertiary: #E0D7C7;
-  --text: #17191C;
-  --text-muted: #4A4844;
-  --text-subtle: #66635D;
-  --border: #D2C9B9;
-  --border-subtle: #E2DACB;
+  /* Light mode — warm editorial counterpart */
+  --bg: #F5F1E9;
+  --bg-secondary: #ECE6DB;
+  --surface: #FAF7F2;
+  --surface-secondary: #ECE6DB;
+  --surface-tertiary: #E0D8C9;
+  --text: #151719;
+  --text-muted: #4A4742;
+  --text-subtle: #66625B;
+  --border: #D4CCC0;
+  --border-subtle: #E4DDD2;
 
-  --accent: #B06745;
-  --accent-hover: #965536;
-  --accent-surface: rgba(176, 103, 69, 0.12);
-  --accent-foreground: #FBF8F2;
+  --accent: #B86E4E;
+  --accent-hover: #9E5A3D;
+  --accent-surface: rgba(184, 110, 78, 0.12);
+  --accent-foreground: #FAF7F2;
 
-  --sage: #5A6B5D;
-  --sage-surface: rgba(90, 107, 93, 0.12);
+  --sage: #5E7063;
+  --sage-surface: rgba(94, 112, 99, 0.12);
 
   --destructive: #9E3F3F;
   --destructive-surface: rgba(158, 63, 63, 0.10);
-  --destructive-foreground: #FBF8F2;
+  --destructive-foreground: #FAF7F2;
 
-  --overlay: rgba(23, 25, 28, 0.60);
-  --ring: rgba(196, 124, 90, 0.40);
-  --shadow-sm: 0 1px 2px rgba(23, 25, 28, 0.06);
-  --shadow-md: 0 8px 24px rgba(23, 25, 28, 0.09);
-  --shadow-lg: 0 18px 44px rgba(23, 25, 28, 0.12);
+  --overlay: rgba(21, 23, 25, 0.60);
+  --ring: rgba(213, 138, 104, 0.40);
+  --shadow-sm: 0 1px 2px rgba(21, 23, 25, 0.06);
+  --shadow-md: 0 8px 24px rgba(21, 23, 25, 0.08);
+  --shadow-lg: 0 18px 44px rgba(21, 23, 25, 0.12);
 
-  --ghost-body: #ECE5D8;
-  --ghost-stroke: #B8AE9E;
-  --ghost-eye: #17191C;
+  --ghost-body: #ECE6DB;
+  --ghost-stroke: #B8AFA1;
+  --ghost-eye: #151719;
 }
 
 .dark {
-  /* Dark Obsidian × Warm Ivory × Burnt Copper */
-  --bg: #17191C;
-  --bg-secondary: #1D2024;
-  --surface: #24272B;
-  --surface-secondary: #1D2024;
-  --surface-tertiary: #35383B;
-  --text: #F1EBDD;
-  --text-muted: #C1B9AA;
-  --text-subtle: #9A9284;
-  --border: #414044;
-  --border-subtle: #2F3236;
+  /* Obsidian Editorial Palette */
+  --bg: #151719;
+  --bg-secondary: #1B1E20;
+  --surface: #202326;
+  --surface-secondary: #1B1E20;
+  --surface-tertiary: #303638;
+  --text: #F2EDE4;
+  --text-muted: #BDB5A9;
+  --text-subtle: #9A9287;
+  --border: #414548;
+  --border-subtle: #2C3033;
 
-  --accent: #C47C5A;
-  --accent-hover: #D59270;
-  --accent-surface: rgba(196, 124, 90, 0.14);
-  --accent-foreground: #17191C;
+  --accent: #D58A68;
+  --accent-hover: #E29B79;
+  --accent-surface: rgba(213, 138, 104, 0.14);
+  --accent-foreground: #151719;
 
-  --sage: #87958A;
-  --sage-surface: rgba(135, 149, 138, 0.14);
+  --sage: #87988C;
+  --sage-surface: rgba(135, 152, 140, 0.14);
 
   --destructive: #D4726A;
   --destructive-surface: rgba(212, 114, 106, 0.14);
-  --destructive-foreground: #17191C;
+  --destructive-foreground: #151719;
 
   --overlay: rgba(10, 11, 13, 0.72);
-  --ring: rgba(196, 124, 90, 0.42);
+  --ring: rgba(213, 138, 104, 0.42);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32);
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
   --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.48);
 
-  --ghost-body: #35383B;
-  --ghost-stroke: #4E5156;
-  --ghost-eye: #F1EBDD;
+  --ghost-body: #303638;
+  --ghost-stroke: #4D5256;
+  --ghost-eye: #F2EDE4;
 }
 
 /* ============================================
@@ -95,8 +94,8 @@ html {
 body {
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 60% 40% at 15% -5%, rgba(196, 124, 90, 0.07), transparent 65%),
-    radial-gradient(ellipse 45% 35% at 88% 100%, rgba(135, 149, 138, 0.05), transparent 65%);
+    radial-gradient(ellipse 60% 42% at 12% -6%, rgba(213, 138, 104, 0.065), transparent 65%),
+    radial-gradient(ellipse 45% 35% at 88% 102%, rgba(135, 152, 140, 0.045), transparent 65%);
   background-attachment: fixed;
   color: var(--text);
   min-height: 100vh;
@@ -110,14 +109,14 @@ body {
    LAYERED SURFACES
    ============================================ */
 .glass-nav {
-  background-color: rgba(23, 25, 28, 0.84);
+  background-color: rgba(21, 23, 25, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
 
 :root:not(.dark) .glass-nav {
-  background-color: rgba(244, 239, 230, 0.86);
+  background-color: rgba(245, 241, 233, 0.88);
 }
 
 .surface-elevated {
@@ -148,7 +147,7 @@ button { cursor: pointer; }
 
 /* ============================================
    TYPOGRAPHY — Two Font Families Only
-   Fraunces (headings) | DM Sans (everything else)
+   Fraunces (headings) | DM Sans (all UI text)
    ============================================ */
 .font-serif-editorial,
 .font-serif-title,
@@ -157,7 +156,7 @@ button { cursor: pointer; }
 }
 
 /* ============================================
-   ANIMATIONS
+   SUBTLE MICROINTERACTIONS
    ============================================ */
 @keyframes ghostFloat {
   0%, 100% { transform: translateY(0px); }
@@ -210,9 +209,6 @@ button { cursor: pointer; }
   }
 }
 
-/* ============================================
-   MONOSPACE FIELD — Project Structure
-   ============================================ */
 .project-structure-field {
   font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
   font-size: 12px;
@@ -236,9 +232,6 @@ button { cursor: pointer; }
   border-color: var(--accent);
 }
 
-/* ============================================
-   CARD UTILITY
-   ============================================ */
 .card {
   background-color: var(--surface);
   border: 1px solid var(--border);

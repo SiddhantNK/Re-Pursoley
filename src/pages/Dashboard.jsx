@@ -1,13 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Archive,
-  ArrowUpRight,
-  BarChart3,
-  Plus,
-  RefreshCw,
-  Trash2,
-} from 'lucide-react';
+import { Archive, ArrowUpRight, Plus, Trash2 } from 'lucide-react';
 import NewBurialModal from '../components/NewBurialModal';
 import { useProjects } from '../context/ProjectContext';
 
@@ -39,152 +32,85 @@ const Dashboard = () => {
     total: projects.length,
     resting: projects.filter((p) => p.status === 'Resting' || p.status === 'Fresh Grave').length,
     revived: projects.filter((p) => p.status === 'Revived' || p.status === 'Reborn').length,
-    archived: projects.filter(
-      (p) => p.status === 'Archived' || p.status === 'Laid to Rest' || p.status === 'Salvaged'
-    ).length,
   };
 
-  const lifecycleItems = [
-    {
-      title: 'New Burial',
-      description: 'Document a paused project, preserve its context, and record why you stopped.',
-      icon: Plus,
-      action: () => setBurialModalOpen(true),
-      cta: 'Record project',
-    },
-    {
-      title: 'Revive',
-      description: 'Return to a resting project, log progress, and define the smallest next step.',
-      icon: RefreshCw,
-      to: '/revive',
-      cta: 'Open revive queue',
-    },
-    {
-      title: 'Crypt Archive',
-      description: 'Search, filter, and inspect every project record stored in your archive.',
-      icon: Archive,
-      to: '/crypt',
-      cta: 'Browse crypt',
-    },
-    {
-      title: 'Autopsy Lab',
-      description: 'Review lifecycle counts, common pause reasons, and reusable components.',
-      icon: BarChart3,
-      to: '/autopsy',
-      cta: 'Inspect insights',
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-theme-bg text-theme-text">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    <div className="min-h-screen bg-theme-bg text-theme-text animate-fade-in">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         {/* Editorial Hero */}
-        <section className="space-y-4 border-b border-theme-border pb-10">
+        <section className="space-y-6 border-b border-theme-border pb-12">
           <div className="border-l-2 border-theme-accent pl-3">
             <span className="text-meta uppercase tracking-widest text-theme-accent font-medium">
-              Digital Archive
+              The Graveyard
             </span>
           </div>
           <h1 className="font-serif-title text-display font-medium text-theme-text max-w-2xl">
-            Not every project gets a second life.
+            Ideas deserve a place to rest.
           </h1>
           <p className="text-body text-theme-text-muted max-w-xl leading-relaxed">
-            A quiet record of what you built, why it stopped, and what deserves to be revived, salvaged, or laid to rest.
+            Your unfinished work, preserved with context. Revisit what matters. Let go of what doesn&apos;t.
           </p>
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <button
+              type="button"
+              onClick={() => setBurialModalOpen(true)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-theme-accent hover:bg-theme-accent-hover text-theme-accent-foreground text-body font-medium transition-colors"
+            >
+              <Plus className="w-4 h-4" />
+              <span>New Burial</span>
+            </button>
+            <Link
+              to="/crypt"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded border border-theme-border text-body text-theme-text hover:border-theme-accent hover:text-theme-accent transition-colors"
+            >
+              <span>Explore Archive</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
         </section>
 
-        {/* Horizontal Statistics Strip */}
+        {/* Compact Horizontal Statistics Strip */}
         <section aria-label="Archive statistics" className="border-b border-theme-border pb-8">
-          <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-theme-border">
-            <div className="py-3 sm:py-0 sm:pr-6">
+          <div className="flex flex-wrap items-baseline gap-x-10 gap-y-4 sm:divide-x sm:divide-theme-border">
+            <div className="sm:pr-10">
               <p className="text-meta text-theme-text-muted uppercase tracking-wider">Total</p>
               <p className="font-serif-title text-section font-medium text-theme-text mt-1">
                 {stats.total}
               </p>
             </div>
-            <div className="py-3 sm:py-0 sm:px-6">
+            <div className="sm:px-10">
               <p className="text-meta text-theme-text-muted uppercase tracking-wider">Resting</p>
               <p className="font-serif-title text-section font-medium text-theme-accent mt-1">
                 {stats.resting}
               </p>
             </div>
-            <div className="py-3 sm:py-0 sm:px-6">
+            <div className="sm:pl-10">
               <p className="text-meta text-theme-text-muted uppercase tracking-wider">Revived</p>
               <p className="font-serif-title text-section font-medium text-theme-sage mt-1">
                 {stats.revived}
               </p>
             </div>
-            <div className="py-3 sm:py-0 sm:pl-6">
-              <p className="text-meta text-theme-text-muted uppercase tracking-wider">Archived</p>
-              <p className="font-serif-title text-section font-medium text-theme-text mt-1">
-                {stats.archived}
-              </p>
-            </div>
           </div>
         </section>
 
-        {/* Intentional 2×2 Lifecycle Section */}
-        <section className="space-y-6">
-          <h2 className="font-serif-title text-section font-medium text-theme-text">Lifecycle</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {lifecycleItems.map((item) => {
-              const Icon = item.icon;
-              const inner = (
-                <div className="surface-elevated rounded-lg p-6 h-full flex flex-col justify-between gap-4 hover:border-theme-accent transition-colors text-left">
-                  <div className="space-y-3">
-                    <div className="w-8 h-8 rounded bg-theme-bg-secondary border border-theme-border flex items-center justify-center text-theme-accent">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <h3 className="font-serif-title text-body font-medium text-theme-text">
-                      {item.title}
-                    </h3>
-                    <p className="text-meta text-theme-text-muted leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 text-meta font-medium text-theme-accent">
-                    {item.cta}
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              );
-
-              return item.to ? (
-                <Link key={item.title} to={item.to} className="block h-full">
-                  {inner}
-                </Link>
-              ) : (
-                <button
-                  key={item.title}
-                  type="button"
-                  onClick={item.action}
-                  className="block w-full h-full"
-                >
-                  {inner}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Editorial Project Archive List */}
+        {/* Recent Entries — Primary Focus */}
         <section className="space-y-6">
           <div className="flex items-end justify-between border-b border-theme-border pb-4">
             <div>
               <h2 className="font-serif-title text-section font-medium text-theme-text">
-                Project Archive
+                Recent Entries
               </h2>
               <p className="text-meta text-theme-text-muted mt-1">
                 {projects.length === 0
-                  ? 'No projects recorded yet.'
-                  : `${projects.length} recorded ${projects.length === 1 ? 'entry' : 'entries'}.`}
+                  ? 'No archived projects yet.'
+                  : `${projects.length} ${projects.length === 1 ? 'record' : 'records'} in your archive.`}
               </p>
             </div>
             <Link
               to="/crypt"
               className="text-meta font-medium text-theme-accent hover:text-theme-accent-hover inline-flex items-center gap-1"
             >
-              View full archive
+              <span>View all</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -194,7 +120,7 @@ const Dashboard = () => {
               <Archive className="w-6 h-6 text-theme-text-subtle mx-auto" />
               <p className="text-body text-theme-text">Your archive is empty.</p>
               <p className="text-meta text-theme-text-muted max-w-sm mx-auto">
-                Start by recording an unfinished project to preserve its context and track its lifecycle.
+                Record your first unfinished project to preserve its context, progress, and next steps.
               </p>
               <button
                 type="button"
@@ -208,11 +134,11 @@ const Dashboard = () => {
           ) : (
             <div className="divide-y divide-theme-border border-b border-theme-border">
               {projects.map((project) => (
-                <div
+                <article
                   key={project.id}
-                  className="py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-theme-bg-secondary/50 px-2 -mx-2 rounded transition-colors"
+                  className="py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-theme-bg-secondary/50 px-3 -mx-3 rounded transition-colors"
                 >
-                  <div className="space-y-1.5 min-w-0 flex-1">
+                  <div className="space-y-2 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-3">
                       <Link
                         to={`/grave/${project.id}`}
@@ -231,7 +157,7 @@ const Dashboard = () => {
                         {project.category || 'Uncategorized'}
                       </span>
                     </div>
-                    <p className="text-meta text-theme-text-muted line-clamp-2 max-w-2xl">
+                    <p className="text-meta text-theme-text-muted line-clamp-2 max-w-2xl leading-relaxed">
                       {project.epitaph || project.originalIdea || 'No description recorded.'}
                     </p>
                   </div>
@@ -249,18 +175,20 @@ const Dashboard = () => {
                       >
                         Open
                       </Link>
-                      <button
-                        type="button"
-                        onClick={() => deleteProject && deleteProject(project.id)}
-                        className="p-1.5 rounded border border-theme-border text-theme-text-subtle hover:text-theme-destructive hover:border-theme-destructive transition-colors"
-                        aria-label={`Delete ${project.name}`}
-                        title="Delete project"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                      {deleteProject && (
+                        <button
+                          type="button"
+                          onClick={() => deleteProject(project.id)}
+                          className="p-1.5 rounded border border-theme-border text-theme-text-subtle hover:text-theme-destructive hover:border-theme-destructive transition-colors"
+                          aria-label={`Delete ${project.name}`}
+                          title="Delete project"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
                     </div>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           )}
