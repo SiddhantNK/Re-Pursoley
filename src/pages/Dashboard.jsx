@@ -1,291 +1,273 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Search, Clock, Moon, Sparkles, Archive, ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import GhostMascot from '../components/GhostMascot';
+import {
+  Archive,
+  ArrowUpRight,
+  BarChart3,
+  Plus,
+  RefreshCw,
+  Trash2,
+} from 'lucide-react';
 import NewBurialModal from '../components/NewBurialModal';
-import GraveyardCanvas from '../components/canvas/GraveyardCanvas';
 import { useProjects } from '../context/ProjectContext';
-import { useAuth } from '../context/AuthContext';
 
-/**
- * Dashboard - The Graveyard
- * 
- * Clean visual hierarchy:
- * 1. Page title & concise description
- * 2. Primary action: "New Burial" modal
- * 3. Compact overview metrics (Resting, Time Capsules, Revived)
- * 4. Categorized project cards with status badges and salvage tags
- */
+const formatDate = (iso) => {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '—';
+  return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+};
+
+const getStatusClass = (status) => {
+  switch (status) {
+    case 'Revived':
+    case 'Reborn':
+      return 'text-theme-sage bg-theme-sage-surface border-theme-sage/30';
+    case 'Fresh Grave':
+    case 'Resting':
+      return 'text-theme-accent bg-theme-accent-surface border-theme-accent/30';
+    default:
+      return 'text-theme-text-muted bg-theme-surface-tertiary border-theme-border';
+  }
+};
 
 const Dashboard = () => {
-  const { projects } = useProjects();
-  const { loginJustSucceeded, clearLoginSuccess } = useAuth();
+  const { projects, deleteProject } = useProjects();
   const [burialModalOpen, setBurialModalOpen] = useState(false);
-  const [showEntranceGhost, setShowEntranceGhost] = useState(false);
 
-  useEffect(() => {
-    if (loginJustSucceeded) {
-      setShowEntranceGhost(true);
-      clearLoginSuccess();
-      const timer = setTimeout(() => {
-        setShowEntranceGhost(false);
-      }, 5000);
-      return () => clearTimeout(timer);
-    }
-  }, [loginJustSucceeded, clearLoginSuccess]);
-
-  const categorizedProjects = {
-    timeCapsule: projects.filter((p) => p.revisitAt && new Date(p.revisitAt) <= new Date()),
-    resting: projects.filter((p) => p.status === 'Resting' || p.status === 'Fresh Grave'),
-    revived: projects.filter((p) => p.status === 'Revived' || p.status === 'Reborn'),
+  const stats = {
+    total: projects.length,
+    resting: projects.filter((p) => p.status === 'Resting' || p.status === 'Fresh Grave').length,
+    revived: projects.filter((p) => p.status === 'Revived' || p.status === 'Reborn').length,
+    archived: projects.filter(
+      (p) => p.status === 'Archived' || p.status === 'Laid to Rest' || p.status === 'Salvaged'
+    ).length,
   };
 
-  const getStatusBadgeStyle = (status) => {
-    switch (status) {
-      case 'Fresh Grave':
-        return 'bg-theme-gold-surface text-theme-gold border border-theme-gold/30';
-      case 'Revived':
-      case 'Reborn':
-        return 'bg-theme-mint-surface text-theme-mint border border-theme-mint/30';
-      case 'Resting':
-      default:
-        return 'bg-theme-electric-surface text-theme-electric border border-theme-electric/30';
-    }
-  };
-
-  const ProjectCard = ({ project }) => (
-    <Link
-      to={`/grave/${project.id}`}
-      className="block p-5 bg-theme-surface border border-theme-border hover:border-theme-accent/50 rounded-xl transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 group"
-    >
-      <div className="flex items-start justify-between gap-3 mb-2.5">
-        <div className="min-w-0">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-theme-text-muted">
-            {project.category || 'Project'}
-          </span>
-          <h3 className="text-base font-serif-title font-semibold text-theme-text group-hover:text-theme-accent transition-colors truncate">
-            {project.name}
-          </h3>
-        </div>
-        <span className={`text-[11px] font-medium px-2 py-0.5 rounded-md flex-shrink-0 ${getStatusBadgeStyle(project.status)}`}>
-          {project.status}
-        </span>
-      </div>
-
-      <p className="text-sm text-theme-text-muted line-clamp-2 leading-relaxed mb-4">
-        {project.epitaph || project.originalIdea}
-      </p>
-
-      {/* Tags & Action */}
-      <div className="flex items-center justify-between pt-3 border-t border-theme-border/60 text-xs">
-        <div className="flex gap-1.5 flex-wrap">
-          {project.salvageTags.slice(0, 2).map((tag) => (
-            <span
-              key={tag}
-              className="px-2 py-0.5 bg-theme-surface-secondary text-theme-text-muted text-[11px] font-mono rounded"
-            >
-              {tag}
-            </span>
-          ))}
-          {project.salvageTags.length > 2 && (
-            <span className="text-[10px] text-theme-text-subtle self-center">
-              +{project.salvageTags.length - 2}
-            </span>
-          )}
-        </div>
-        <span className="text-theme-text-subtle group-hover:text-theme-accent flex items-center gap-0.5 transition-colors text-[11px] font-medium">
-          View Dossier <ArrowUpRight className="w-3 h-3" />
-        </span>
-      </div>
-    </Link>
-  );
-
-  const [viewMode, setViewMode] = useState('canvas'); // 'canvas' | 'grid'
+  const lifecycleItems = [
+    {
+      title: 'New Burial',
+      description: 'Document a paused project, preserve its context, and record why you stopped.',
+      icon: Plus,
+      action: () => setBurialModalOpen(true),
+      cta: 'Record project',
+    },
+    {
+      title: 'Revive',
+      description: 'Return to a resting project, log progress, and define the smallest next step.',
+      icon: RefreshCw,
+      to: '/revive',
+      cta: 'Open revive queue',
+    },
+    {
+      title: 'Crypt Archive',
+      description: 'Search, filter, and inspect every project record stored in your archive.',
+      icon: Archive,
+      to: '/crypt',
+      cta: 'Browse crypt',
+    },
+    {
+      title: 'Autopsy Lab',
+      description: 'Review lifecycle counts, common pause reasons, and reusable components.',
+      icon: BarChart3,
+      to: '/autopsy',
+      cta: 'Inspect insights',
+    },
+  ];
 
   return (
-    <div className="min-h-screen bg-theme-bg text-theme-text transition-colors duration-200">
+    <div className="min-h-screen bg-theme-bg text-theme-text">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        {/* Editorial Hero */}
+        <section className="space-y-4 border-b border-theme-border pb-10">
+          <div className="border-l-2 border-theme-accent pl-3">
+            <span className="text-meta uppercase tracking-widest text-theme-accent font-medium">
+              Digital Archive
+            </span>
+          </div>
+          <h1 className="font-serif-title text-display font-medium text-theme-text max-w-2xl">
+            Not every project gets a second life.
+          </h1>
+          <p className="text-body text-theme-text-muted max-w-xl leading-relaxed">
+            A quiet record of what you built, why it stopped, and what deserves to be revived, salvaged, or laid to rest.
+          </p>
+        </section>
 
-      {/* Header Banner */}
-      <section className="border-b border-theme-border bg-theme-surface">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-theme-accent" />
-                <span className="text-xs font-mono uppercase tracking-wider text-theme-text-muted">
-                  Overview Registry
-                </span>
-              </div>
-              <h1 className="text-3xl font-serif-title font-semibold text-theme-text mt-1">
-                The Graveyard
-              </h1>
-              <p className="text-xs sm:text-sm text-theme-text-muted mt-1">
-                {projects.length === 0
-                  ? 'No projects recorded in the archive yet.'
-                  : `${projects.length} project${projects.length === 1 ? '' : 's'} preserved in the vault.`}
+        {/* Horizontal Statistics Strip */}
+        <section aria-label="Archive statistics" className="border-b border-theme-border pb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-theme-border">
+            <div className="py-3 sm:py-0 sm:pr-6">
+              <p className="text-meta text-theme-text-muted uppercase tracking-wider">Total</p>
+              <p className="font-serif-title text-section font-medium text-theme-text mt-1">
+                {stats.total}
               </p>
             </div>
+            <div className="py-3 sm:py-0 sm:px-6">
+              <p className="text-meta text-theme-text-muted uppercase tracking-wider">Resting</p>
+              <p className="font-serif-title text-section font-medium text-theme-accent mt-1">
+                {stats.resting}
+              </p>
+            </div>
+            <div className="py-3 sm:py-0 sm:px-6">
+              <p className="text-meta text-theme-text-muted uppercase tracking-wider">Revived</p>
+              <p className="font-serif-title text-section font-medium text-theme-sage mt-1">
+                {stats.revived}
+              </p>
+            </div>
+            <div className="py-3 sm:py-0 sm:pl-6">
+              <p className="text-meta text-theme-text-muted uppercase tracking-wider">Archived</p>
+              <p className="font-serif-title text-section font-medium text-theme-text mt-1">
+                {stats.archived}
+              </p>
+            </div>
+          </div>
+        </section>
 
-            <div className="flex items-center gap-2.5 relative">
-              {showEntranceGhost && (
-                <div
-                  className="animate-ghost-entrance flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-theme-surface-secondary border border-theme-border shadow-md pointer-events-none"
-                  aria-live="polite"
-                >
-                  <GhostMascot size="sm" expression="happy" animated={true} trackMouse={false} autoCycle={false} />
-                  <span className="text-[11px] font-mono text-theme-accent font-medium">Welcome back!</span>
+        {/* Intentional 2×2 Lifecycle Section */}
+        <section className="space-y-6">
+          <h2 className="font-serif-title text-section font-medium text-theme-text">Lifecycle</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {lifecycleItems.map((item) => {
+              const Icon = item.icon;
+              const inner = (
+                <div className="surface-elevated rounded-lg p-6 h-full flex flex-col justify-between gap-4 hover:border-theme-accent transition-colors text-left">
+                  <div className="space-y-3">
+                    <div className="w-8 h-8 rounded bg-theme-bg-secondary border border-theme-border flex items-center justify-center text-theme-accent">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <h3 className="font-serif-title text-body font-medium text-theme-text">
+                      {item.title}
+                    </h3>
+                    <p className="text-meta text-theme-text-muted leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-meta font-medium text-theme-accent">
+                    {item.cta}
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
                 </div>
-              )}
+              );
 
-              {/* View Mode Toggle */}
-              <div className="flex items-center bg-theme-surface-secondary p-0.5 rounded-lg border border-theme-border text-xs">
+              return item.to ? (
+                <Link key={item.title} to={item.to} className="block h-full">
+                  {inner}
+                </Link>
+              ) : (
                 <button
+                  key={item.title}
                   type="button"
-                  onClick={() => setViewMode('canvas')}
-                  className={`px-2.5 py-1 rounded-md transition-colors font-mono ${viewMode === 'canvas'
-                      ? 'bg-theme-surface text-theme-text font-semibold shadow-sm'
-                      : 'text-theme-text-muted hover:text-theme-text'
-                    }`}
+                  onClick={item.action}
+                  className="block w-full h-full"
                 >
-                  Canvas Protocol
+                  {inner}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('grid')}
-                  className={`px-2.5 py-1 rounded-md transition-colors font-mono ${viewMode === 'grid'
-                      ? 'bg-theme-surface text-theme-text font-semibold shadow-sm'
-                      : 'text-theme-text-muted hover:text-theme-text'
-                    }`}
-                >
-                  Grid View
-                </button>
-              </div>
+              );
+            })}
+          </div>
+        </section>
 
-              <Link
-                to="/crypt"
-                className="px-3.5 py-2 rounded-lg border border-theme-border text-xs font-medium text-theme-text hover:bg-theme-surface-secondary transition-colors"
-              >
-                Search Crypt
-              </Link>
+        {/* Editorial Project Archive List */}
+        <section className="space-y-6">
+          <div className="flex items-end justify-between border-b border-theme-border pb-4">
+            <div>
+              <h2 className="font-serif-title text-section font-medium text-theme-text">
+                Project Archive
+              </h2>
+              <p className="text-meta text-theme-text-muted mt-1">
+                {projects.length === 0
+                  ? 'No projects recorded yet.'
+                  : `${projects.length} recorded ${projects.length === 1 ? 'entry' : 'entries'}.`}
+              </p>
+            </div>
+            <Link
+              to="/crypt"
+              className="text-meta font-medium text-theme-accent hover:text-theme-accent-hover inline-flex items-center gap-1"
+            >
+              View full archive
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          {projects.length === 0 ? (
+            <div className="surface-elevated rounded-lg p-12 text-center space-y-4">
+              <Archive className="w-6 h-6 text-theme-text-subtle mx-auto" />
+              <p className="text-body text-theme-text">Your archive is empty.</p>
+              <p className="text-meta text-theme-text-muted max-w-sm mx-auto">
+                Start by recording an unfinished project to preserve its context and track its lifecycle.
+              </p>
               <button
+                type="button"
                 onClick={() => setBurialModalOpen(true)}
-                className="px-4 py-2 rounded-lg btn-gradient text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm hover:shadow-md active:scale-95"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded bg-theme-accent hover:bg-theme-accent-hover text-theme-accent-foreground text-meta font-medium transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 <span>New Burial</span>
               </button>
             </div>
-          </div>
+          ) : (
+            <div className="divide-y divide-theme-border border-b border-theme-border">
+              {projects.map((project) => (
+                <div
+                  key={project.id}
+                  className="py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-theme-bg-secondary/50 px-2 -mx-2 rounded transition-colors"
+                >
+                  <div className="space-y-1.5 min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <Link
+                        to={`/grave/${project.id}`}
+                        className="font-serif-title text-body font-medium text-theme-text hover:text-theme-accent transition-colors truncate"
+                      >
+                        {project.name}
+                      </Link>
+                      <span
+                        className={`text-meta px-2 py-0.5 rounded border ${getStatusClass(
+                          project.status
+                        )}`}
+                      >
+                        {project.status}
+                      </span>
+                      <span className="text-meta text-theme-text-subtle">
+                        {project.category || 'Uncategorized'}
+                      </span>
+                    </div>
+                    <p className="text-meta text-theme-text-muted line-clamp-2 max-w-2xl">
+                      {project.epitaph || project.originalIdea || 'No description recorded.'}
+                    </p>
+                  </div>
 
-          {/* Metrics Row */}
-          <div className="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-theme-border/60">
-            <div className="bg-theme-surface-secondary/60 p-3 rounded-lg border border-theme-border/60">
-              <p className="text-[11px] font-mono text-theme-text-muted uppercase">Resting</p>
-              <p className="text-xl font-serif-title font-semibold text-theme-text mt-0.5">{categorizedProjects.resting.length}</p>
+                  <div className="flex flex-wrap items-center gap-6 flex-shrink-0">
+                    <div className="text-meta text-theme-text-subtle space-y-0.5">
+                      <div>Created {formatDate(project.createdAt)}</div>
+                      <div>Updated {formatDate(project.updatedAt)}</div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <Link
+                        to={`/grave/${project.id}`}
+                        className="px-3 py-1.5 rounded border border-theme-border text-meta text-theme-text hover:border-theme-accent hover:text-theme-accent transition-colors"
+                      >
+                        Open
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => deleteProject && deleteProject(project.id)}
+                        className="p-1.5 rounded border border-theme-border text-theme-text-subtle hover:text-theme-destructive hover:border-theme-destructive transition-colors"
+                        aria-label={`Delete ${project.name}`}
+                        title="Delete project"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
-            <div className="bg-theme-surface-secondary/60 p-3 rounded-lg border border-theme-border/60">
-              <p className="text-[11px] font-mono text-theme-text-muted uppercase">Time Capsules Due</p>
-              <p className="text-xl font-serif-title font-semibold text-theme-gold mt-0.5">{categorizedProjects.timeCapsule.length}</p>
-            </div>
-            <div className="bg-theme-surface-secondary/60 p-3 rounded-lg border border-theme-border/60">
-              <p className="text-[11px] font-mono text-theme-text-muted uppercase">Revived</p>
-              <p className="text-xl font-serif-title font-semibold text-theme-accent mt-0.5">{categorizedProjects.revived.length}</p>
-            </div>
-          </div>
-        </div>
-      </section>
+          )}
+        </section>
+      </div>
 
-      {/* Main Content Area */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {viewMode === 'canvas' ? (
-          <GraveyardCanvas />
-        ) : projects.length === 0 ? (
-          // Restrained Empty State per spec
-          <div className="max-w-md mx-auto my-14 p-8 bg-theme-surface border border-theme-border rounded-xl text-center shadow-sm space-y-3">
-            <GhostMascot size="md" expression="sad" animated={false} trackMouse={false} autoCycle={false} className="mx-auto" />
-            <h2 className="text-xl font-serif-title font-semibold text-theme-text">
-              Nothing buried yet.
-            </h2>
-            <p className="text-xs sm:text-sm text-theme-text-muted mb-6 leading-relaxed">
-              Whenever an idea stalls, don&apos;t just close the tab. Document your learnings and lay it to rest with clean context.
-            </p>
-            <button
-              onClick={() => setBurialModalOpen(true)}
-              className="px-4 py-2.5 bg-theme-accent hover:bg-theme-accent-hover text-theme-accent-foreground text-xs font-semibold rounded-lg shadow-sm transition-all"
-            >
-              Document Your First Project
-            </button>
-          </div>
-        ) : (
-          <div className="space-y-10">
-
-            {/* Time Capsules Section */}
-            {categorizedProjects.timeCapsule.length > 0 && (
-              <section className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-theme-gold" />
-                  <h2 className="text-base font-serif-title font-semibold text-theme-text">
-                    Time Capsules Ready to Revisit ({categorizedProjects.timeCapsule.length})
-                  </h2>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {categorizedProjects.timeCapsule.map((p) => (
-                    <ProjectCard key={p.id} project={p} />
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Resting Projects Section */}
-            {categorizedProjects.resting.length > 0 && (
-              <section className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <Moon className="w-4 h-4 text-theme-text-muted" />
-                  <h2 className="text-base font-serif-title font-semibold text-theme-text">
-                    Resting Projects ({categorizedProjects.resting.length})
-                  </h2>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {categorizedProjects.resting.map((p) => (
-                    <ProjectCard key={p.id} project={p} />
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Revived Section */}
-            {categorizedProjects.revived.length > 0 && (
-              <section className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-theme-accent" />
-                  <h2 className="text-base font-serif-title font-semibold text-theme-text">
-                    Brought Back to Life ({categorizedProjects.revived.length})
-                  </h2>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {categorizedProjects.revived.map((p) => (
-                    <ProjectCard key={p.id} project={p} />
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Bottom Actions */}
-            <div className="pt-6 border-t border-theme-border flex items-center justify-between text-xs text-theme-text-muted">
-              <span>Looking for historical statistics?</span>
-              <Link to="/autopsy" className="text-theme-accent font-semibold hover:underline">
-                View Full Autopsy Report →
-              </Link>
-            </div>
-          </div>
-        )}
-      </main>
-
-      {/* Burial Modal */}
-      <NewBurialModal
-        isOpen={burialModalOpen}
-        onClose={() => setBurialModalOpen(false)}
-      />
+      <NewBurialModal isOpen={burialModalOpen} onClose={() => setBurialModalOpen(false)} />
     </div>
   );
 };
