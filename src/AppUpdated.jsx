@@ -19,6 +19,7 @@ import Crypt from './pages/Crypt';
 import GraveView from './pages/GraveView';
 import RevivePage from './pages/RevivePage';
 import Autopsy from './pages/Autopsy';
+import SalvageInventory from './pages/SalvageInventory';
 
 const ProtectedRoute = ({ element }) => {
   const { user, isLoading } = useAuth();
@@ -68,6 +69,7 @@ const AppContent = () => {
           <Route path="/revive" element={<ProtectedRoute element={<RevivePage />} />} />
           <Route path="/revive/:projectId" element={<ProtectedRoute element={<RevivePage />} />} />
           <Route path="/autopsy" element={<ProtectedRoute element={<Autopsy />} />} />
+          <Route path="/salvage" element={<ProtectedRoute element={<SalvageInventory />} />} />
           <Route path="*" element={<Navigate to={user ? '/dashboard' : '/auth'} replace />} />
         </Routes>
 

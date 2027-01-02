@@ -30,6 +30,7 @@ const Navbar = () => {
     { label: 'Crypt', path: '/crypt' },
     { label: 'Revive', path: '/revive' },
     { label: 'Autopsy', path: '/autopsy' },
+    { label: 'Salvage', path: '/salvage' },
   ];
 
   const isActive = (path) =>
