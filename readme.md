@@ -1,16 +1,25 @@
 # Re-Pursoley
 
-\<div align="center">   \<img src="Assests/Prjct_logo.png" width="110" alt="Re-Pursoley Logo" />
+<div align="center">
+  <h1>
+    <img src="Assests/Prjct_logo.png" width="65" alt="Re-Pursoley Logo" />
+    Re-Pursoley
+  </h1>
 
-**Not every project gets a second life. But every project leaves something worth preserving.**
+  <p><strong>Not every project gets a second life. But every project leaves something worth preserving.</strong></p>
 
-Re-Pursoley is a personal engineering archive designed to help developers document unfinished projects, understand why development stopped, preserve reusable engineering assets, and identify opportunities to bring previous work back to life.
+  <p>
+    Re-Pursoley is a personal engineering archive designed to help developers document unfinished projects, understand why development stopped, preserve reusable engineering assets, and identify opportunities to bring previous work back to life.
+  </p>
 
-Projects often end without their code, technical decisions, and lessons being properly documented. Re-Pursoley provides a structured space to preserve that context and make better use of the work already done.
+  <p>
+    Projects often end without their code, technical decisions, and lessons being properly documented. Re-Pursoley provides a structured space to preserve that context and make better use of the work already done.
+  </p>
 
-[**Live Demo**](https://access-granted-code-variant.vercel.app/auth)
-
-\</div>
+  <p>
+    <strong><a href="https://access-granted-code-variant.vercel.app/auth">Live Demo</a></strong>
+  </p>
+</div>
 
 ---
 
@@ -39,6 +48,7 @@ Projects often end without their code, technical decisions, and lessons being pr
 ## Core Features
 
 ### Project Lifecycle Management
+
 - **New Burial:** Document project ideas, completed work, unfinished work, technologies, links, and reasons for stopping.
 - **The Crypt:** Search and organize archived projects using status, category, revival path, and salvage-tag filters.
 - **Grave View:** Explore project details, notes, links, and chronological development history.
@@ -46,12 +56,14 @@ Projects often end without their code, technical decisions, and lessons being pr
 - **Progress Logging:** Record updates and define the next smallest step towards restarting development.
 
 ### Engineering Knowledge Preservation
+
 - **Salvage Inventory:** Maintain a structured inventory of reusable engineering assets from unfinished projects.
 - **Asset Classification:** Organize reusable components by type, technology, and source project.
 - **Reuse Tracking:** Track assets as Reusable, Already Reused, or Retired.
 - **Project Retrospectives:** Database support for recording abandonment reasons and structured postmortem information.
 
 ### Insights & Productivity
+
 - **Project Health Score:** An advisory score based on project completeness, remaining work, activity, and reusable assets.
 - **Autopsy:** Explore project states, pause reasons, and opportunities for reuse.
 - **Time Capsules:** Schedule reminders to revisit projects after 7, 30, or 90 days.
@@ -62,16 +74,16 @@ Projects often end without their code, technical decisions, and lessons being pr
 
 ## Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| React 18 | Frontend application |
-| Vite 5 | Development and build tooling |
-| React Router DOM 6 | Client-side routing |
-| Tailwind CSS 3 | Styling |
-| Lucide React | Interface icons |
-| Supabase PostgreSQL | Relational database |
-| Supabase Auth | User authentication |
-| Supabase RLS | User-level data access control |
+| Technology          | Purpose                        |
+| ------------------- | ------------------------------ |
+| React 18            | Frontend application           |
+| Vite 5              | Development and build tooling  |
+| React Router DOM 6  | Client-side routing            |
+| Tailwind CSS 3      | Styling                        |
+| Lucide React        | Interface icons                |
+| Supabase PostgreSQL | Relational database            |
+| Supabase Auth       | User authentication            |
+| Supabase RLS        | User-level data access control |
 
 ## Database Design
 
@@ -152,16 +164,24 @@ npm run preview
 
 The application is deployed on [Vercel](https://vercel.com/) using Vite.
 
-| Configuration | Value |
-|---|---|
-| Framework | Vite |
-| Build command | `npm run build` |
-| Output directory | `dist` |
-| Backend | Supabase |
+| Configuration    | Value           |
+| ---------------- | --------------- |
+| Framework        | Vite            |
+| Build command    | `npm run build` |
+| Output directory | `dist`          |
+| Backend          | Supabase        |
 
 Configure the required Supabase environment variables in Vercel before deployment.
 
-**[Open Live Application](https://access-granted-code-variant.vercel.app/auth)**
+[**Open Live Application**](https://access-granted-code-variant.vercel.app/auth)
+
+---
+
+## Future Improvements
+
+- Complete the structured postmortem interface.
+- Introduce cross-project insights for identifying shared technologies, recurring blockers, and reusable assets.
+- Integrate GitHub repository linking and metadata retrieval.
 
 ---
 
