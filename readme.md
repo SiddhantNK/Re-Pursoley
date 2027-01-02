@@ -1,21 +1,20 @@
-Re-Pursoley
+# Re-Pursoley
 
-<div align="center">   <img src="Assests/Prjct_logo.png" width="110" alt="Re-Pursoley Logo" />
+\<div align="center">   \<img src="Assests/Prjct_logo.png" width="110" alt="Re-Pursoley Logo" />
 
-Not every project gets a second life. But every project leaves something worth preserving.
+**Not every project gets a second life. But every project leaves something worth preserving.**
 
 Re-Pursoley is a personal engineering archive designed to help developers document unfinished projects, understand why development stopped, preserve reusable engineering assets, and identify opportunities to bring previous work back to life.
 
 Projects often end without their code, technical decisions, and lessons being properly documented. Re-Pursoley provides a structured space to preserve that context and make better use of the work already done.
 
-Live Demo
+[**Live Demo**](https://access-granted-code-variant.vercel.app/auth)
 
-</div>
+\</div>
+
 ---
 
 ## Preview
-
-<!-- Replace these images with actual application screenshots. -->
 
 <p align="center">
   <img src="Assests/dashboard.png" width="100%" alt="Re-Pursoley Dashboard"/>
