@@ -3,7 +3,7 @@
 <div align="center">
   <h1>
     <img src="Assests/Prjct_logo.png" width="65" alt="Re-Pursoley Logo" />
-    Re-Pursoley
+    
   </h1>
 
   <p><strong>Not every project gets a second life. But every project leaves something worth preserving.</strong></p>
